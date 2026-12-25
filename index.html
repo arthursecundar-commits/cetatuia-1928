@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cetățuia 1928, an apartment in Brașov</title>
+<meta name="description" content="A 1928 sanatorium in Brașov, now a home for travellers. 70 m² for up to four guests, ten minutes on foot from Piața Sfatului. Call 0784 662 349.">
+<meta name="theme-color" content="#3B2A20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233B2A20'/%3E%3Cpath d='M9 27V15a7 7 0 0 1 14 0v12z' fill='%23B5C2A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#3B2A20; --nuc:#7A5638; --salvie-inchis:#5F6F55; --salvie:#B5C2A6; --crem:#E9DECB; --alb:#FFFFFF;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--espresso);color:var(--espresso);font:400 clamp(1.125rem,1rem + .45vw,1.375rem)/1.5 "Old Standard TT",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,.walk:focus-visible{outline:3px solid var(--alb);outline-offset:4px}
+svg{display:block}
+h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.75rem);line-height:1.1;font-weight:400;font-style:italic}
+
+/* always-there phone number */
+.ring{position:fixed;z-index:5;top:16px;right:16px;padding:.55em 1em .5em;background:var(--salvie-inchis);color:var(--alb);border:1.5px solid var(--crem);border-radius:99px 99px 4px 4px;text-decoration:none;line-height:1.2;transition:transform .3s,visibility .3s}
+.ring:hover{background:var(--nuc)}
+.ring.off{transform:translateY(-200%);visibility:hidden}
+
+/* 1. arriving */
+.arrive{background:var(--espresso);color:var(--crem);position:relative}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.house{position:absolute;inset:0;width:100%;height:100%}
+.photo{display:block;width:100%;height:100vh;object-fit:cover;object-position:62% 60%}
+.l{fill:none;stroke:var(--crem);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pane{fill:var(--nuc);opacity:0}
+.leaf{fill:var(--salvie-inchis);stroke:var(--crem);stroke-width:2}
+.name{font:600 190px "Grenze Gotisch",serif;fill:var(--crem)}
+.year{font:italic 400 110px "Old Standard TT",serif;fill:var(--salvie);letter-spacing:.08em}
+.tag{font:400 32px "Old Standard TT",serif;fill:var(--crem)}
+.now{opacity:0}
+html:not(.anim) .then{opacity:0}
+html:not(.anim) .now{opacity:1}
+.anim .arrive{height:480vh}
+.anim .stage{position:sticky;top:0}
+.anim .photo{position:absolute;inset:0;height:100%}
+.anim .house .l>*{animation:draw 2.4s cubic-bezier(.6,0,.2,1) backwards}
+@keyframes draw{0%{stroke-dasharray:1 2;stroke-dashoffset:1.02;stroke-linecap:butt}99.9%{stroke-linecap:butt}100%{stroke-dasharray:1 2;stroke-dashoffset:0}}
+
+@media (max-aspect-ratio:11/10){.name{font-size:168px}}
+
+/* 2. the facts */
+.facts{background:var(--crem);padding:clamp(56px,9vw,130px) var(--pad);display:grid;gap:clamp(36px,6vw,100px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end}
+.facts>p{font-size:clamp(1.75rem,1.1rem + 2.7vw,3.5rem);line-height:1.18;max-width:24ch;text-wrap:balance}
+.cap p{margin-top:.5em;max-width:34ch}
+
+/* 3. the walk */
+.walk{background:var(--crem);overflow-x:auto}
+.strip{display:flex;width:max-content;--h:68vh;--h:68svh}
+.room{flex:none}
+.view{display:flex}
+.view>*{flex:none;display:block;height:var(--h);width:auto}
+.mirror{display:block;width:min(100%,300px);height:auto;margin-bottom:1.4rem;border-radius:999px 999px 0 0;aspect-ratio:3/4;object-fit:cover;object-position:30% 80%}
+.cap{width:min(23em,82vw)}
+.room .cap{padding:clamp(18px,3.4vh,40px) 0 0 var(--pad);width:min(25em,88vw)}
+.room:last-child .cap{padding-bottom:20px}
+.d{fill:none;stroke:var(--espresso);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.out .d{stroke:var(--crem)}
+.f-n{fill:var(--nuc)}.f-g{fill:var(--salvie-inchis)}.f-s{fill:var(--salvie)}.f-c{fill:var(--crem)}.f-w{fill:var(--alb)}.f-e{fill:var(--espresso)}
+.anim .walk{overflow:clip}
+.anim .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.anim .strip{will-change:transform}
+.spin{transform-box:fill-box;transform-origin:center}
+
+/* 4. call */
+.call{background:var(--espresso);color:var(--crem);padding:clamp(80px,14vh,170px) var(--pad) clamp(32px,5vh,56px);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:64px}
+.call h2{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem)}
+.num{display:block;width:max-content;font-size:15.2vw;line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--salvie);margin:.16em 0 .2em -.04em}
+.num:hover{color:var(--alb)}
+.call p{max-width:44ch}
+.social{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:20px clamp(32px,6vw,96px)}
+.social a{display:block;text-decoration:none;padding:4px 0}
+.social b{display:block;font-weight:400;font-style:italic;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.25rem);line-height:1.2;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}
+.social a:hover b{color:var(--salvie)}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr}
+  .strip{--h:61vh;--h:61svh}
+}
+</style>
+</head>
+<body>
+<a class="ring" href="tel:+40784662349" aria-label="Call 0784 662 349">0784 662 349</a>
+
+<main>
+<section class="arrive" id="arrive">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Cetățuia 1928, Brașov</h1>
+  <div class="stage">
+    <img class="photo" src="img/bedroom.jpg" width="2400" height="1651" alt="The bedroom: a wide wooden bed with green and ochre cushions, a gilt mirror and herringbone parquet">
+    <svg class="house" id="house" viewBox="-420 60 1280 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <clipPath id="arch"><path d="M498 629V558a42 41 0 0 1 84 0V629z"/></clipPath>
+        <g id="wingPanes">
+          <rect class="pane" x="360" y="292" width="38" height="49"/>
+          <rect class="pane" x="360" y="389" width="38" height="62"/>
+          <path class="pane" d="M361 582V523a18.5 18.5 0 0 1 37 0V582z"/>
+        </g>
+        <g id="wing">
+          <path pathLength="1" d="M513 189H450L285 307V321H463M285 307H427M285 315H463"/>
+          <path pathLength="1" d="M318 321V606M308 628V606H445"/>
+          <path pathLength="1" d="M336 286H422M341 292H417M360 292V341H398V292M379 292V341"/>
+          <path pathLength="1" d="M362 347H397V382H362z"/>
+          <path pathLength="1" d="M357 389H401M360 389V451H398V389M379 389V451M360 411H398"/>
+          <path pathLength="1" d="M343 454H416V486H343z"/>
+          <path pathLength="1" d="M351 596V523a28.5 28.5 0 0 1 57 0V596"/>
+          <path pathLength="1" d="M361 582V523a18.5 18.5 0 0 1 37 0V582M379 505V582M361 545H398M356 582H402M359 584V624H400V584"/>
+        </g>
+      </defs>
+      <!-- the night, with a hole where the door is -->
+      <path fill="#3B2A20" fill-rule="evenodd" d="M-6000-6000H7000V7000H-6000zM498 628V558a42 41 0 0 1 84 0V628z"/>
+      <g id="panes">
+        <use href="#wingPanes"/><use href="#wingPanes" transform="translate(1080)scale(-1 1)"/>
+        <path class="pane" d="M489 350a51 47 0 0 1 102 0z"/><rect class="pane" x="502" y="381" width="76" height="87"/>
+      </g>
+      <g clip-path="url(#arch)">
+        <g id="leafL"><path class="leaf" d="M498 510H540V630H498z"/><path class="leaf" d="M506 566h26v22h-26zM506 596h26v24h-26zM506 558c0-18 12-30 26-33v33z"/></g>
+        <g id="leafR"><path class="leaf" d="M540 510H582V630H540z"/><path class="leaf" d="M548 566h26v22h-26zM548 596h26v24h-26zM574 558c0-18-12-30-26-33v33z"/></g>
+      </g>
+      <g class="l">
+        <path pathLength="1" d="M-6000 628H493M586 628H7000"/>
+        <use href="#wing"/><use href="#wing" transform="translate(1080)scale(-1 1)"/>
+        <path pathLength="1" d="M536 139L540 125L544 139zM534 139H546M536 144H544V153H536zM540 153V159"/>
+        <path pathLength="1" d="M433 271L540 159L647 271M427 271H653V293H427zM427 283H653M421 285V294H659V285"/>
+        <path pathLength="1" d="M463 294V489H445V624M617 294V489H635V624"/>
+        <path pathLength="1" d="M485 485V350a55 51 0 0 1 110 0V485M490 485V350a50 46 0 0 1 100 0V485M485 350H595M496 379H584"/>
+        <path pathLength="1" d="M505 345V325a9.5 9.5 0 0 1 19 0V345M530.500 345V325a9.500 9.500 0 0 1 19 0V345M556 345V325a9.500 9.500 0 0 1 19 0V345"/>
+        <path pathLength="1" d="M502 381H578V468H502zM521 381V468M540 381V468M559 381V468M502 424H578"/>
+        <path pathLength="1" d="M499 487Q540 471 581 487M499 492Q540 476 581 492"/>
+        <circle pathLength="1" cx="540" cy="506" r="7"/>
+        <path pathLength="1" d="M490 551C490 525 512 511 540 511S590 525 590 551M498 628V558a42 41 0 0 1 84 0V628"/>
+        <path pathLength="1" d="M475 551H499V560H475zM478 560V624M581 551H605V560H581zM602 560V624M475 626H500M580 626H605"/>
+        <path pathLength="1" d="M493 628V651H586V628M493 634H586M493 640H586M493 645H586"/>
+      </g>
+      <text class="name" id="name" x="-385" y="545">Cetățuia</text>
+      <text class="year" id="year" x="-380" y="722">1928</text>
+      <text class="tag then" id="then">A sanatorium in Brașov.</text>
+      <text class="tag now" id="now">Now a home for travellers.</text>
+    </svg>
+  </div>
+</section>
+
+<section class="facts">
+  <p>The whole apartment is yours: 70 m² for up to four guests, on a quiet street at the foot of Cetățuia hill.</p>
+  <div class="cap">
+    <img class="mirror" src="img/mirror.webp" width="934" height="1400" loading="lazy" alt="The bed seen in a gilt mirror leaning on the bedroom wall">
+    <h2>The bedroom</h2>
+    <p>A big, calm room with a very large bed, a TV and a wardrobe with space for everything you brought.</p>
+  </div>
+</section>
+
+<section class="walk" id="walk" aria-label="A walk through the apartment and into town">
+  <div class="pin">
+  <div class="strip" id="strip">
+
+    <article class="room">
+      <div class="view"><svg viewBox="0 0 1300 640" aria-hidden="true">
+        <rect class="f-s" width="1302" height="640"/>
+        <path id="glow" class="f-w" opacity="0" d="M590 214L372 604H760L640 214z"/>
+        <g class="d">
+          <!-- sofa -->
+          <path class="f-n" d="M118 420q0-46 46-46h122q30 0 30 30q0-30 30-30h122q46 0 46 46v90H118z"/>
+          <path class="f-n" d="M84 470q0-26 28-26t28 26v36H492v-36q0-26 28-26t28 26v106H84z"/>
+          <path d="M140 540H492M316 506V540M108 576V600M524 576V600"/>
+          <path class="f-c" d="M150 446l62-14 14 62-62 14z"/><path class="f-g" d="M418 434l58 10-10 60-58-10z"/>
+          <!-- picture -->
+          <path class="f-w" d="M250 130H392V304H250z"/><path d="M264 144H378V290H264zM264 250q40-60 114-20M330 180a16 16 0 1 0 .1 0"/>
+          <!-- lamp -->
+          <path d="M668 600V240q0-60-52-60M636 600H700"/><path class="f-e" d="M590 214q4-46 34-46t24 46z"/>
+          <!-- sewing table and record player -->
+          <g class="spin roll"><circle class="f-e" cx="866" cy="306" r="66"/><path d="M866 262a44 44 0 0 1 44 44M866 350a44 44 0 0 1-44-44" style="stroke:var(--salvie);stroke-width:3"/><circle class="f-c" cx="866" cy="306" r="19"/><path d="M866 290V298"/></g>
+          <path class="f-n" d="M778 336H954V398H778z"/><circle class="f-c" cx="802" cy="367" r="8"/><path d="M830 356H930M830 367H930M830 378H930M946 336V300L912 288"/>
+          <path class="f-n" d="M740 398H992V418H740zM752 418H806V448H752zM926 418H980V448H926z"/>
+          <path d="M768 448Q800 520 760 600M784 448Q812 530 800 600M964 448Q932 520 972 600M948 448Q920 530 932 600M748 600H812M920 600H984M790 560H942M792 500H834M898 500H940"/>
+          <g class="spin roll"><circle cx="866" cy="500" r="44"/><circle cx="866" cy="500" r="8"/><path d="M866 456V492M866 508V544M822 500H858M874 500H910"/></g>
+          <!-- shelves and tv -->
+          <path class="f-n" d="M1040 160H1200V172H1040zM1110 250H1270V262H1110z"/>
+          <path d="M1056 160V112H1070V160M1070 160V122H1086V160M1086 160V106H1098V160M1100 160L1114 118L1126 122L1114 160M1160 160q-16-30 2-44q20 14 2 44zM1126 250V200H1140V250M1140 250V210H1156V250M1156 250V196H1168V250M1210 250V214H1244V250z"/>
+          <path class="f-e" d="M1046 340H1262V472H1046z"/><path class="f-n" d="M1026 500H1282V566H1026z"/><path d="M1130 472V500M1178 472V500M1154 500V566M1050 566V600M1258 566V600M1136 533H1142M1166 533H1172"/>
+          <path d="M0 600H1302"/><path style="stroke-width:2.500" d="M0 612H1302"/>
+        </g>
+      </svg>
+      <img src="img/living-records.webp" width="934" height="1400" loading="lazy" alt="A record player on a Singer sewing table, with a green wall of shelves behind it">
+      <img src="img/living-sofa.webp" width="1920" height="1280" loading="lazy" alt="The sofa under a reading lamp, with a framed print above it">
+      <img src="img/poster-1928.webp" width="1001" height="1400" loading="lazy" alt="A framed art nouveau print with the year 1928">
+      </div>
+      <div class="cap"><h2>The living room</h2><p>A record player on an old Singer sewing table, books on the shelves, and a sofa that folds out for two more.</p></div>
+    </article>
+
+    <article class="room">
+      <div class="view"><svg viewBox="0 0 1040 640" aria-hidden="true">
+        <rect class="f-w" width="1042" height="640"/>
+        <g class="d">
+          <path d="M0 0V600" style="stroke-width:10"/>
+          <!-- window -->
+          <path class="f-s" d="M96 96H266V318H96z"/><path d="M181 96V318M96 180H266M82 318H280"/>
+          <!-- counter -->
+          <path class="f-c" d="M70 416H640V600H70z"/><path class="f-n" d="M56 396H654V416H56z"/>
+          <path d="M210 416V600M370 416V600M508 416V600M508 508H640M190 500V520M390 500V520M560 462H590M560 552H590"/>
+          <circle class="f-w" cx="290" cy="516" r="52"/><circle class="f-s" cx="290" cy="516" r="36"/><path d="M262 520q14-12 28 0t28 0M226 438H270M334 438H350"/>
+          <!-- kettle -->
+          <path class="f-g" d="M112 396l10-62h52l10 62zM122 334q26-26 52 0"/><path d="M184 350q28 4 14 34M112 384l-18-30"/>
+          <!-- espresso machine -->
+          <path class="f-e" d="M400 280H520V310H440V376H520V396H400z"/><path class="f-w" d="M470 350H500V376H470z"/><path d="M478 310V328H494V310M494 328H524" /><path d="M478 340q6-6 0-10M492 340q6-6 0-10" style="stroke-width:2.500"/>
+          <path d="M560 396V356H620V396M548 356H632M590 356V344"/>
+          <!-- shelf -->
+          <path class="f-n" d="M360 190H620V202H360z"/><path d="M380 190V150H412V190M412 162q16 0 0 18M440 190V150H472V190M472 162q16 0 0 18M510 190q-10-50 16-50t16 50M570 190V128H600V190M570 142H600"/>
+          <!-- table, chairs, pendant -->
+          <path d="M860 0V150"/><path class="f-n" d="M812 236q4-86 48-86t48 86z"/><path d="M818 206H902M826 180H894" style="stroke:var(--crem);stroke-width:3"/>
+          <path class="f-n" d="M740 440H980V458H740z"/><path d="M762 458L752 600M958 458L968 600"/>
+          <path d="M700 360V600M700 500H770V600M700 380H706M1020 360V600M1020 500H950V600"/>
+          <path class="f-c" d="M790 440q0-26 26-26t26 26z"/><path class="f-s" d="M886 440V404H912V440zM899 404V370M899 384q-18-4-18-22M899 378q18-4 16-24"/>
+          <path d="M0 600H1042"/><path style="stroke-width:2.500" d="M0 612H1042"/>
+        </g>
+      </svg>
+      <img src="img/kitchen.webp" width="1867" height="1400" loading="lazy" alt="The kitchen: a long wooden worktop, a round table and herringbone parquet">
+      <img src="img/kitchen-table.webp" width="934" height="1400" loading="lazy" alt="The round dining table with white chairs">
+      </div>
+      <div class="cap"><h2>The kitchen</h2><p>Espresso machine, kettle, stove, microwave and a table to eat at. There is a washing machine for longer stays.</p></div>
+    </article>
+
+    <article class="room">
+      <div class="view">
+      <img src="img/bathroom.webp" width="934" height="1400" loading="lazy" alt="The bathroom, with a walk-in shower and a green washstand">
+      <img src="img/bathroom-basin.webp" width="934" height="1400" loading="lazy" alt="The basin and a lit mirror">
+      </div>
+      <div class="cap"><h2>The bathroom</h2><p>A walk-in shower, plus a hair dryer and an iron.</p></div>
+    </article>
+
+    <article class="room out">
+      <div class="view"><img src="img/balcony.webp" width="1050" height="1400" loading="lazy" alt="The long balcony with a folding table and chairs, looking over rooftops to the hills">
+      <svg viewBox="0 0 1060 640" aria-hidden="true">
+        <rect class="f-g" width="1062" height="640"/>
+        <g class="d">
+          <!-- Cetățuia hill with the citadel -->
+          <path d="M150 420Q330 330 470 214Q560 168 690 214Q860 330 1062 340"/>
+          <path class="f-e" d="M484 206V150H520V128H556V150H620V128H656V150H684V210Q590 170 484 206z"/><path d="M510 176V188M588 160V174M640 166V180"/>
+          <path d="M350 330l16-40 16 40zM396 300l14-36 14 36zM742 270l15-38 15 38zM800 316l17-44 17 44zM868 340l15-40 15 40zM300 372l17-44 17 44z"/>
+          <!-- balcony door -->
+          <path class="f-c" d="M0 0H26V600H0z"/><path class="f-n" d="M26 60H190V600H26z"/><path class="f-s" d="M46 84H170V330H46zM46 350H170V400H46z"/><path d="M108 84V330M46 200H170M46 430H170V570H46zM178 380V410"/>
+          <!-- parapet -->
+          <path class="f-c" d="M190 440H950V600H190z"/><path class="f-e" d="M190 420H966V442H190z"/>
+          <g style="stroke:var(--espresso)">
+            <path class="f-n" d="M530 480H700V492H530z"/><path d="M552 492L672 600M678 492L558 600"/>
+            <path d="M440 404V490L496 600M496 490L440 600M432 490H504M440 424H440M770 404V490L714 600M714 490L770 600M706 490H778"/>
+          </g>
+          <path class="f-w" style="stroke:var(--espresso)" d="M590 450H636V464q0 16-23 16t-23-16zM636 456q16 0 0 14"/>
+          <path d="M606 408q8-10 0-20t0-20M622 408q8-10 0-20t0-20"/>
+          <path d="M0 600H1062"/><path style="stroke-width:2.500" d="M0 612H950"/>
+        </g>
+      </svg>
+      </div>
+      <div class="cap"><h2>The balcony</h2><p>Your own, with Cetățuia hill beside you. Good for the first coffee and for the end of the day.</p></div>
+    </article>
+
+    <article class="room out">
+      <div class="view"><svg viewBox="0 0 1000 640" aria-hidden="true">
+        <rect class="f-g" width="1002" height="640"/>
+        <g class="d">
+          <path d="M0 340Q240 350 480 300T1002 250"/>
+          <path class="f-e" d="M130 520L200 300L270 520zM300 540L352 380L404 540zM820 520L900 270L980 520z"/><path d="M200 520V600M352 540V600M900 520V600M170 420L200 400L230 420M156 470L200 440L244 470M868 400L900 376L932 400M850 460L900 426L950 460"/>
+          <path d="M500 600V280M480 600H520M488 280H512"/><path class="f-w" d="M484 280L476 230H524L516 280zM476 230L500 208L524 230z"/>
+          <path class="f-n" d="M580 490H760V504H580zM580 516H760V530H580zM572 548H768V560H572z"/><path d="M600 490V600M740 490V600"/>
+          <path d="M0 600H1002"/><path d="M20 622H70M130 622H180M240 622H290M350 622H400M460 622H510M570 622H620M680 622H730M790 622H840M900 622H950" style="stroke-width:3"/>
+        </g>
+      </svg>
+      </div>
+      <div class="cap"><h2>5 minutes on foot</h2><p>Nicolae Titulescu Park and the Ethnography Museum. Cafés, restaurants and a Lidl are close by, and so is the bus that goes straight to the Poiana Brașov slopes.</p></div>
+    </article>
+
+    <article class="room out">
+      <div class="view"><svg viewBox="0 0 1500 640" aria-hidden="true">
+        <rect class="f-g" width="1500" height="640"/>
+        <g class="d">
+          <!-- Tâmpa -->
+          <path d="M0 250C120 250 240 215 420 150Q640 70 860 96Q1120 130 1500 300"/>
+          <text x="452" y="196" style="font:700 34px 'Old Standard TT',serif;letter-spacing:.22em;fill:var(--alb);stroke:none">BRASOV</text>
+          <!-- merchants' houses -->
+          <path class="f-n" d="M90 600V390L170 310L250 390V600z"/><path class="f-e" d="M250 600V420H400V600zM236 420L270 350H380L414 420z"/><path class="f-n" d="M400 600V380L470 300L540 380V600z"/>
+          <path class="f-w" d="M120 420H146V460H120zM194 420H220V460H194zM157 356H183V384H157zM280 450H306V490H280zM344 450H370V490H344zM430 410H456V450H430zM484 410H510V450H484zM457 344H483V372H457z"/>
+          <path d="M120 600V530a24 24 0 0 1 48 0V600M196 520H226V600M290 600V540H360V600M440 600V530a30 30 0 0 1 60 0V600"/>
+          <!-- Council House -->
+          <path class="f-c" d="M650 600V430H930V600z" style="stroke:var(--espresso)"/><path class="f-n" d="M630 430L680 340H900L950 430z"/>
+          <path class="f-c" d="M744 430V230H836V430z" style="stroke:var(--espresso)"/><path class="f-n" d="M732 230H848L820 170H760zM772 170V142H808V170M764 142H816L790 84z"/>
+          <g style="stroke:var(--espresso)"><circle class="f-w" cx="790" cy="280" r="26"/><path d="M790 264V280L800 288M772 330H808V372H772zM790 330V372M676 470H710V514H676zM870 470H904V514H870zM764 600V520a26 26 0 0 1 52 0V600M744 450H836M730 470H740V514H730zM840 470H850V514H840z"/></g>
+          <path d="M790 84V52"/>
+          <!-- Black Church -->
+          <path class="f-e" d="M1060 600V240H1150V600zM1050 240L1105 150L1160 240zM1150 600V400H1440V600zM1150 400L1190 270H1410L1440 400z"/>
+          <path d="M1105 150V120M1090 290a15 20 0 0 1 30 0V330H1090zM1186 560V470a18 26 0 0 1 36 0V560zM1256 560V470a18 26 0 0 1 36 0V560zM1326 560V470a18 26 0 0 1 36 0V560zM1240 400V600M1310 400V600M1380 400V600M1086 600V520a19 28 0 0 1 38 0V600"/>
+          <path d="M0 600H1500"/><path d="M20 622H70M130 622H180M240 622H290M350 622H400M460 622H510M570 622H620" style="stroke-width:3"/>
+        </g>
+      </svg>
+      </div>
+      <div class="cap"><h2>10 minutes on foot</h2><p>Piața Sfatului, the Black Church and the rest of the Old Town, with Tâmpa above the roofs. Then home, where it is quiet at night.</p></div>
+    </article>
+
+  </div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div>
+    <h2>To stay with us, call</h2>
+    <a class="num" href="tel:+40784662349">0784 662 349</a>
+    <p>Tell us your dates and how many of you are coming. From abroad, dial +40 784 662 349. Check-in is from 15:00, check-out by 10:00.</p>
+  </div>
+  <ul class="social">
+    <li><a href="https://www.instagram.com/cetatuia1928/" target="_blank" rel="noopener"><b>Instagram</b>@cetatuia1928</a></li>
+    <li><a href="https://www.tiktok.com/@cetatuia1928" target="_blank" rel="noopener"><b>TikTok</b>@cetatuia1928</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61597210168245" target="_blank" rel="noopener"><b>Facebook</b>Cetățuia 1928</a></li>
+  </ul>
+</section>
+</main>
+
+<script>
+// Without JS, or with reduced motion, the page stays a plain scroll with a swipeable strip.
+const $ = id => document.getElementById(id), root = document.documentElement;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const part = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t * t * (3 - 2 * t);
+
+const house = $('house'), name = $('name'), year = $('year'), stage = house.parentNode;
+const then = $('then'), now = $('now'), photo = document.querySelector('.photo');
+// <use> content can't be styled one by one, so the wings are cloned into real nodes
+document.querySelectorAll('.house use').forEach(u => {
+  const g = document.querySelector(u.getAttribute('href')).cloneNode(true);
+  g.removeAttribute('id');
+  const kids = [...g.children];
+  const t = u.getAttribute('transform');
+  kids.forEach(k => t && k.setAttribute('transform', t));
+  u.replaceWith(...kids);
+});
+const panes = [...$('panes').children].sort((a, b) => b.getBBox().y - a.getBBox().y);
+const walk = $('walk'), strip = $('strip'), rooms = [...strip.children].map(el => ({ el, cap: el.querySelector('.cap') }));
+const rolls = document.querySelectorAll('.roll'), glow = $('glow'), ring = document.querySelector('.ring');
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let vw, vh, portrait, start, end, pan, cur = [0, 0], raf = 0;
+
+function frameHouse([cx, cy, w]) {
+  const h = w * vh / vw;
+  house.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`);
+}
+function layout() {
+  root.classList.toggle('anim', !still.matches);
+  vw = stage.clientWidth; vh = stage.clientHeight; portrait = vw / vh < 1.1;
+  const set = (el, x, y, a) => { el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('text-anchor', a); };
+  if (portrait) { set(name, 540, 800, 'middle'); set(year, 545, 955, 'middle'); set(then, 540, 1025, 'middle'); set(now, 540, 1025, 'middle'); }
+  else { set(name, -385, 545, 'start'); set(year, -380, 722, 'start'); set(then, -40, 720, 'start'); set(now, -40, 720, 'start'); }
+  // [centre x, centre y, width]: whole scene, then a frame that fits inside the doorway
+  start = portrait ? [540, 560, Math.max(590, 1000 * vw / vh)] : [220, 420, Math.max(1290, 720 * vw / vh)];
+  end = [540, 594, Math.min(76, 62 * vw / vh)];
+  frameHouse(start);
+  if (still.matches) { walk.style.height = strip.style.transform = ''; rooms.forEach(r => r.cap.style.transform = ''); return; }
+  pan = Math.max(0, strip.scrollWidth - vw);
+  walk.style.height = pan + vh + 'px';
+  rooms.forEach(r => { r.x = r.el.offsetLeft; r.w = r.el.offsetWidth; r.c = r.cap.offsetWidth; });
+  kick();
+}
+
+function drawArrive(p) {
+  const years = part(p, .04, .42), go = ease(part(p, .4, .92)), open = ease(part(p, .42, .68));
+  year.textContent = Math.round(1928 + 98 * years);
+  panes.forEach((el, i) => el.style.opacity = part(years * panes.length, i, i + 1));
+  then.style.opacity = 1 - part(years, .35, .5);
+  now.style.opacity = part(years, .5, .65) * (1 - part(go, .02, .15));
+  // zoom at a constant rate, keeping the door on a straight line to the middle of the screen
+  const w = start[2] * Math.pow(end[2] / start[2], go), k = (start[2] - w) / (start[2] - end[2]);
+  frameHouse([start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k, w]);
+  const s = 1 - open;
+  $('leafL').setAttribute('transform', `translate(498)scale(${s} 1)translate(-498)`);
+  $('leafR').setAttribute('transform', `translate(582)scale(${s} 1)translate(-582)`);
+  house.style.visibility = go === 1 ? 'hidden' : '';
+  photo.style.transform = `scale(${1.3 - .3 * go})`;
+}
+function drawWalk(p) {
+  const x = p * pan;
+  strip.style.transform = `translate3d(${-x}px,0,0)`;
+  rolls.forEach(r => r.style.transform = `rotate(${x * .35}deg)`);
+  glow.style.opacity = .55 * part(p, .01, .05);
+  // captions stay on screen for as long as their room does
+  rooms.forEach(r => r.cap.style.transform = `translateX(${clamp(x - r.x, 0, Math.max(0, r.w - r.c - 24))}px)`);
+}
+function goals() {
+  const f = (el, len) => clamp(-el.getBoundingClientRect().top / len);
+  const a = $('arrive');
+  return [f(a, a.offsetHeight - vh), pan ? f(walk, pan) : 0];
+}
+function tick() {
+  const g = goals(); raf = 0; let moving = false;
+  cur = cur.map((c, i) => { const d = g[i] - c; if (Math.abs(d) < .0002) return g[i]; moving = true; return c + d * .16; });
+  drawArrive(cur[0]); drawWalk(cur[1]);
+  if (moving) kick();
+}
+function kick() { if (!raf && !still.matches) raf = requestAnimationFrame(tick); }
+
+addEventListener('scroll', kick, { passive: true });
+addEventListener('resize', layout);
+still.addEventListener('change', () => location.reload());
+new IntersectionObserver(([e]) => ring.classList.toggle('off', e.isIntersecting), { threshold: .35 }).observe($('call'));
+if (still.matches) walk.tabIndex = 0;
+layout();
+// lazy images inside the moving strip would pop in, so fetch them once the first screen is done
+addEventListener('load', () => strip.querySelectorAll('img').forEach(i => i.loading = 'eager'));
+document.fonts.ready.then(layout);
+</script>
+</body>
+</html>
