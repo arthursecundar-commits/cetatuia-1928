@@ -72,7 +72,32 @@ html:not(.anim) .now{opacity:1}
 .anim .strip{will-change:transform}
 .spin{transform-box:fill-box;transform-origin:center}
 
-/* 4. call */
+/* 4. dates */
+.dates{background:var(--salvie);padding:clamp(56px,9vw,120px) var(--pad);display:grid;gap:clamp(32px,6vw,96px);grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:start}
+.dates h2{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem)}
+.dates p{margin-top:.7em;max-width:34ch}
+.wa{display:inline-block;margin-top:1.3em;padding:.65em 1.2em .6em;background:var(--espresso);color:var(--alb);border-radius:99px 99px 4px 4px;text-decoration:none;line-height:1.2}
+.wa:hover{background:var(--nuc)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px)}
+.months h3{font-weight:400;font-style:italic;font-size:1.3em;margin-bottom:.5em}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.grid span{font-size:.8em}
+.grid button{font:inherit;line-height:1;aspect-ratio:4/5;padding:.35em 0 0;border:0;border-radius:99px 99px 2px 2px;background:var(--alb);color:var(--espresso);cursor:pointer;min-width:0}
+.grid button:hover:enabled{background:var(--crem)}
+.grid .taken{background:var(--salvie-inchis);color:var(--alb);text-decoration:line-through}
+.grid .past{background:none;opacity:.55}
+.grid button:disabled{cursor:default}
+.grid .in,.grid .in:hover:enabled{background:var(--nuc);color:var(--alb);text-decoration:none}
+.grid .edge,.grid .edge:hover:enabled{background:var(--espresso);color:var(--alb);text-decoration:none}
+.dates button:focus-visible,.dates a:focus-visible{outline:3px solid var(--espresso);outline-offset:2px}
+.turn{display:flex;gap:12px;margin-bottom:20px}
+.turn button{font:inherit;font-style:italic;background:none;border:0;border-bottom:1.5px solid;padding:.2em 0;color:inherit;cursor:pointer;margin-right:16px}
+.turn button:disabled{opacity:.4;cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:20px}
+.key i{display:inline-block;width:.8em;height:1em;border-radius:99px 99px 1px 1px;background:var(--alb);margin-right:.45em;vertical-align:-.1em}
+.key i.t{background:var(--salvie-inchis)}
+
+/* 5. call */
 .call{background:var(--espresso);color:var(--crem);padding:clamp(80px,14vh,170px) var(--pad) clamp(32px,5vh,56px);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:64px}
 .call h2{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem)}
 .num{display:block;width:max-content;font-size:15.2vw;line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--salvie);margin:.16em 0 .2em -.04em}
@@ -85,7 +110,8 @@ html:not(.anim) .now{opacity:1}
 .social a:hover b{color:var(--salvie)}
 
 @media (max-width:760px){
-  .facts{grid-template-columns:1fr}
+  .facts,.dates,.months{grid-template-columns:1fr}
+  .months>:nth-child(2){display:none}
   .strip{--h:61vh;--h:61svh}
 }
 </style>
@@ -308,11 +334,25 @@ html:not(.anim) .now{opacity:1}
   </div>
 </section>
 
+<section class="dates" id="dates">
+  <div>
+    <h2>Is it free?</h2>
+    <p id="pick" aria-live="polite">Send us your dates and we will tell you.</p>
+    <a class="wa" id="wa" href="https://wa.me/40784662349" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <p id="fresh"></p>
+  </div>
+  <div id="cal" hidden>
+    <div class="turn"><button type="button" id="prev">Earlier</button><button type="button" id="next">Later</button></div>
+    <div class="months" id="months"></div>
+    <div class="key"><span><i></i>Free</span><span><i class="t"></i>Taken</span></div>
+  </div>
+</section>
+
 <section class="call" id="call">
   <div>
     <h2>To stay with us, call</h2>
     <a class="num" href="tel:+40784662349">0784 662 349</a>
-    <p>Tell us your dates and how many of you are coming. From abroad, dial +40 784 662 349. Check-in is from 15:00, check-out by 10:00.</p>
+    <p>Or write to us on <a href="https://wa.me/40784662349" target="_blank" rel="noopener">WhatsApp</a>. Tell us your dates and how many of you are coming. From abroad, dial +40 784 662 349. Check-in is from 15:00, check-out by 10:00.</p>
     <address>Strada Maior Cranța, Brașov</address>
   </div>
   <ul class="social">
@@ -414,6 +454,68 @@ layout();
 // lazy images inside the moving strip would pop in, so fetch them once the first screen is done
 addEventListener('load', () => strip.querySelectorAll('img').forEach(i => i.loading = 'eager'));
 document.fonts.ready.then(layout);
+
+// Availability. All dates are 'YYYY-MM-DD' strings, so they compare and sort as text.
+(async () => {
+  const { updated, taken } = await fetch('availability.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject());
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
+  const say = (d, o = { day: 'numeric', month: 'long' }) => new Date(d).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const nights = (a, b) => (new Date(b) - new Date(a)) / 864e5;
+  const isTaken = d => taken.some(([a, b]) => d >= a && d < b);
+  const clear = (a, b) => !taken.some(([x, y]) => a < y && b > x);   // no taken night between a and b
+  const canLeave = d => from && !to && d > from && clear(from, d);
+  let from = '', to = '', page = 0, days = [];
+
+  function month(offset) {
+    const first = new Date(Date.UTC(+today.slice(0, 4), today.slice(5, 7) - 1 + offset, 1));
+    const box = document.createElement('div'), grid = document.createElement('div');
+    const h = document.createElement('h3');
+    h.textContent = say(first, { month: 'long', year: 'numeric' });
+    grid.className = 'grid';
+    for (const n of ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']) grid.append(Object.assign(document.createElement('span'), { textContent: n }));
+    for (const d = new Date(first); d.getUTCMonth() === first.getUTCMonth(); d.setUTCDate(d.getUTCDate() + 1)) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = d.getUTCDate(); b.dataset.d = d.toISOString().slice(0, 10);
+      if (d.getUTCDate() === 1) b.style.gridColumn = (d.getUTCDay() + 6) % 7 + 1;
+      grid.append(b); days.push(b);
+    }
+    box.append(h, grid);
+    return box;
+  }
+  function turn(by) {
+    page = clamp(page + by, 0, 11); days = [];
+    $('months').replaceChildren(month(page), month(page + 1));
+    $('prev').disabled = page === 0; $('next').disabled = page === 11;
+    paint();
+  }
+  function paint() {
+    for (const b of days) {
+      const d = b.dataset.d, past = d < today, t = !past && isTaken(d);
+      b.className = d === from || d === to ? 'edge' : from && to && d > from && d < to ? 'in' : past ? 'past' : t ? 'taken' : '';
+      b.disabled = past || t && !canLeave(d);
+      b.setAttribute('aria-label', say(d) + (past ? '' : t ? ', taken' : ', free'));
+      b.setAttribute('aria-pressed', d === from || d === to);
+    }
+    const n = to && nights(from, to);
+    $('pick').textContent = to ? `${say(from)} to ${say(to)}, ${n} ${n === 1 ? 'night' : 'nights'}. It looks free.`
+      : from ? `Arriving ${say(from)}. Now choose the day you leave.` : 'Choose the day you arrive.';
+    const full = { day: 'numeric', month: 'long', year: 'numeric' };
+    $('wa').href = 'https://wa.me/40784662349' + (to ? '?text=' + encodeURIComponent(`Hello! Is Cetățuia 1928 free from ${say(from, full)} to ${say(to, full)}?`) : '');
+  }
+  $('months').onclick = e => {
+    const d = e.target.dataset.d;
+    if (!d) return;
+    if (canLeave(d)) to = d; else if (!isTaken(d)) { from = d; to = ''; }
+    paint();
+  };
+  $('prev').onclick = () => turn(-1);
+  $('next').onclick = () => turn(1);
+  $('fresh').textContent = nights(updated, today) > 2
+    ? `This calendar was last updated on ${say(updated)}, so please check with us.`
+    : `Updated ${say(updated)}. New bookings can take a few hours to appear, so we always confirm.`;
+  $('cal').hidden = false;
+  turn(0);
+})().catch(() => {});   // no calendar file: the section still offers WhatsApp
 </script>
 </body>
 </html>
