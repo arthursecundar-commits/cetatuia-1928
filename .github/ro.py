@@ -26,7 +26,7 @@ T = [
  ('The kitchen: a long wooden worktop, a round table and herringbone parquet', 'Bucătăria: un blat lung din lemn, o masă rotundă și parchet în spic'),
  ('The round dining table with white chairs', 'Masa rotundă cu scaune albe'),
  ('<h2>The kitchen</h2>', '<h2>Bucătăria</h2>'),
- ('Espresso machine, kettle, stove, microwave and a table to eat at. There is a washing machine for longer stays.', 'Espressor, fierbător, aragaz, cuptor cu microunde și o masă la care să mănânci. Pentru șederi mai lungi ai și mașină de spălat.'),
+ ('Espresso machine, kettle, stove, microwave and a table to eat at. There is a washing machine for longer stays.', 'Espressor, fierbător, plită electrică, cuptor cu microunde și o masă la care să mănânci. Pentru șederi mai lungi ai și mașină de spălat.'),
  ('The bathroom, with a walk-in shower and a green washstand', 'Baia, cu duș walk-in și un lavoar verde'),
  ('The basin and a lit mirror', 'Chiuveta și o oglindă luminată'),
  ('<h2>The bathroom</h2>', '<h2>Baia</h2>'),
