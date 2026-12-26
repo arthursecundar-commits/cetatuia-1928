@@ -4,7 +4,7 @@ import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 T = [
  ('<html lang="en">', '<html lang="ro">'),
- ('<title>Cetățuia 1928, an apartment in Brașov</title>', '<title>Cetățuia 1928, cazare în apartament în Brașov</title>'),
+ ('<title>Cetățuia 1928, holiday apartment in Brașov, Romania</title>', '<title>Cetățuia 1928, cazare în Brașov, apartament de 70 m²</title>'),
  ('A 1928 sanatorium in Brașov, now a home for travellers. 70 m² for up to four guests, ten minutes on foot from Piața Sfatului. Call 0784 662 349.',
   'Cazare în Brașov într-un fost sanatoriu din 1928. Apartament de 70 m² pentru cel mult patru oaspeți, la zece minute pe jos de Piața Sfatului. Sună la 0784 662 349.'),
  ('<link rel="canonical" href="https://cetatuia1928.ro/">', '<link rel="canonical" href="https://cetatuia1928.ro/ro/">'),
@@ -47,6 +47,13 @@ T = [
  ('Or write to us on <a', 'Sau scrie-ne pe <a'),
  ('Tell us your dates and how many of you are coming. From abroad, dial', 'Spune-ne datele și câți veniți. Din străinătate, formează'),
  ('Check-in is from 15:00, check-out by', 'Check-in de la 15:00, check-out până la'),
+ ('Good to know before you book', 'Bine de știut înainte să rezervi'),
+ ('<dt>Parking</dt><dd>You can park on the street. There is no reserved space.', '<dt>Parcare</dt><dd>Poți parca pe stradă. Nu avem loc rezervat.'),
+ ('<dt>Children</dt><dd>Children of any age are welcome. We do not have a cot or an extra bed.', '<dt>Copii</dt><dd>Copiii de orice vârstă sunt bineveniți. Nu avem pătuț sau pat suplimentar.'),
+ ('<dt>Pets and smoking</dt><dd>No pets, and no smoking in the apartment.', '<dt>Animale și fumat</dt><dd>Fără animale și fără fumat în apartament.'),
+ ('<dt>Wi-Fi and heating</dt><dd>Wi-Fi is free and the apartment is heated. There is no air conditioning.', '<dt>Wi-Fi și căldură</dt><dd>Wi-Fi-ul e gratuit, iar apartamentul e încălzit. Nu avem aer condiționat.'),
+ ('<dt>Skiing in Poiana Brașov</dt><dd>The bus to the slopes stops about 5 minutes away on foot, so you can leave the car.', '<dt>La schi în Poiana Brașov</dt><dd>Autobuzul spre pârtii oprește la vreo 5 minute pe jos, așa că poți lăsa mașina.'),
+ ('<dt>Paying</dt><dd>Pay through Booking or Airbnb, or in cash if you book with us directly.', '<dt>Plata</dt><dd>Plătești prin Booking sau Airbnb ori în numerar, dacă rezervi direct la noi.'),
  ('>See it on Google Maps<', '>Vezi pe Google Maps<'),
  ("fetch('availability.json'", "fetch('../availability.json'"),
  ("'en-GB'", "'ro-RO'"),

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cetățuia 1928, an apartment in Brașov</title>
+<title>Cetățuia 1928, holiday apartment in Brașov, Romania</title>
 <meta name="description" content="A 1928 sanatorium in Brașov, now a home for travellers. 70 m² for up to four guests, ten minutes on foot from Piața Sfatului. Call 0784 662 349.">
 <link rel="canonical" href="https://cetatuia1928.ro/">
 <link rel="alternate" hreflang="en" href="https://cetatuia1928.ro/">
 <link rel="alternate" hreflang="ro" href="https://cetatuia1928.ro/ro/">
 <link rel="alternate" hreflang="x-default" href="https://cetatuia1928.ro/">
+<meta property="og:image" content="https://cetatuia1928.ro/img/bedroom.jpg">
 <meta name="theme-color" content="#3B2A20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233B2A20'/%3E%3Cpath d='M9 27V15a7 7 0 0 1 14 0v12z' fill='%23B5C2A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +106,12 @@ html:not(.anim) .now{opacity:1}
 .key i{display:inline-block;width:.8em;height:1em;border-radius:99px 99px 1px 1px;background:var(--alb);margin-right:.45em;vertical-align:-.1em}
 .key i.t{background:var(--salvie-inchis)}
 
+/* good to know */
+.know{background:var(--crem);padding:clamp(56px,9vw,120px) var(--pad)}
+.know dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:clamp(24px,3vw,44px) clamp(32px,5vw,80px);margin-top:clamp(28px,4vw,56px)}
+.know dt{font-weight:700}
+.know dd{max-width:34ch}
+
 /* 5. call */
 .call{background:var(--espresso);color:var(--crem);padding:clamp(80px,14vh,170px) var(--pad) clamp(32px,5vh,56px);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:64px}
 .call h2{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem)}
@@ -126,6 +133,8 @@ html:not(.anim) .now{opacity:1}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Cetățuia 1928","url":"https://cetatuia1928.ro/","telephone":"+40784662349",
 "image":"https://cetatuia1928.ro/img/bedroom.jpg","address":{"@type":"PostalAddress","streetAddress":"Strada Maior Cranța","addressLocality":"Brașov","addressCountry":"RO"},
+"geo":{"@type":"GeoCoordinates","latitude":45.6481489,"longitude":25.5952642},"checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":false,"smokingAllowed":false,
+"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Kitchen","value":true},{"@type":"LocationFeatureSpecification","name":"Washing machine","value":true},{"@type":"LocationFeatureSpecification","name":"Balcony","value":true},{"@type":"LocationFeatureSpecification","name":"TV","value":true},{"@type":"LocationFeatureSpecification","name":"Heating","value":true}],
 "hasMap":"https://www.google.com/maps?cid=1723953133341618276","sameAs":["https://www.instagram.com/cetatuia1928/","https://www.tiktok.com/@cetatuia1928","https://www.facebook.com/profile.php?id=61597210168245"]}
 </script>
 </head>
@@ -361,6 +370,18 @@ html:not(.anim) .now{opacity:1}
     <div class="months" id="months"></div>
     <div class="key"><span><i></i>Free</span><span><i class="t"></i>Taken</span></div>
   </div>
+</section>
+
+<section class="know">
+  <h2>Good to know before you book</h2>
+  <dl>
+    <div><dt>Parking</dt><dd>You can park on the street. There is no reserved space.</dd></div>
+    <div><dt>Children</dt><dd>Children of any age are welcome. We do not have a cot or an extra bed.</dd></div>
+    <div><dt>Pets and smoking</dt><dd>No pets, and no smoking in the apartment.</dd></div>
+    <div><dt>Wi-Fi and heating</dt><dd>Wi-Fi is free and the apartment is heated. There is no air conditioning.</dd></div>
+    <div><dt>Skiing in Poiana Brașov</dt><dd>The bus to the slopes stops about 5 minutes away on foot, so you can leave the car.</dd></div>
+    <div><dt>Paying</dt><dd>Pay through Booking or Airbnb, or in cash if you book with us directly.</dd></div>
+  </dl>
 </section>
 
 <section class="call" id="call">
