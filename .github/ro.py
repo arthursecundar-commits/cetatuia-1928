@@ -47,6 +47,7 @@ T = [
  ('Or write to us on <a', 'Sau scrie-ne pe <a'),
  ('Tell us your dates and how many of you are coming. From abroad, dial', 'Spune-ne datele și câți veniți. Din străinătate, formează'),
  ('Check-in is from 15:00, check-out by', 'Check-in de la 15:00, check-out până la'),
+ ('>See it on Google Maps<', '>Vezi pe Google Maps<'),
  ("fetch('availability.json'", "fetch('../availability.json'"),
  ("'en-GB'", "'ro-RO'"),
  ("['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']", "['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du']"),
