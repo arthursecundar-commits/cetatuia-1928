@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cetățuia 1928, an apartment in Brașov</title>
 <meta name="description" content="A 1928 sanatorium in Brașov, now a home for travellers. 70 m² for up to four guests, ten minutes on foot from Piața Sfatului. Call 0784 662 349.">
+<link rel="canonical" href="https://cetatuia1928.ro/">
+<link rel="alternate" hreflang="en" href="https://cetatuia1928.ro/">
+<link rel="alternate" hreflang="ro" href="https://cetatuia1928.ro/ro/">
+<link rel="alternate" hreflang="x-default" href="https://cetatuia1928.ro/">
 <meta name="theme-color" content="#3B2A20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233B2A20'/%3E%3Cpath d='M9 27V15a7 7 0 0 1 14 0v12z' fill='%23B5C2A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +30,8 @@ h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.75rem);line-height:1.1;font-weight:4
 .ring{position:fixed;z-index:5;top:16px;right:16px;padding:.55em 1em .5em;background:var(--salvie-inchis);color:var(--alb);border:1.5px solid var(--crem);border-radius:99px 99px 4px 4px;text-decoration:none;line-height:1.2;transition:transform .3s,visibility .3s}
 .ring:hover{background:var(--nuc)}
 .ring.off{transform:translateY(-200%);visibility:hidden}
+.lang{position:absolute;z-index:4;top:16px;left:16px;padding:.55em 1em .5em;background:var(--espresso);color:var(--crem);line-height:1.2}
+.lang:hover{color:var(--alb)}
 
 /* 1. arriving */
 .arrive{background:var(--espresso);color:var(--crem);position:relative}
@@ -79,6 +85,7 @@ html:not(.anim) .now{opacity:1}
 .wa{display:inline-block;margin-top:1.3em;padding:.65em 1.2em .6em;background:var(--espresso);color:var(--alb);border-radius:99px 99px 4px 4px;text-decoration:none;line-height:1.2}
 .wa:hover{background:var(--nuc)}
 .months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px)}
+.months h3::first-letter{text-transform:uppercase}
 .months h3{font-weight:400;font-style:italic;font-size:1.3em;margin-bottom:.5em}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .grid span{font-size:.8em}
@@ -118,6 +125,7 @@ html:not(.anim) .now{opacity:1}
 </head>
 <body>
 <a class="ring" href="tel:+40784662349" aria-label="Call 0784 662 349">0784 662 349</a>
+<a class="lang" href="ro/" hreflang="ro" lang="ro">Română</a>
 
 <main>
 <section class="arrive" id="arrive">
